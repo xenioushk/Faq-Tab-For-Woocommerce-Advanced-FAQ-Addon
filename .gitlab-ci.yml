@@ -1,7 +1,7 @@
 variables:
   BUILD_DIR: /home/gitlab-runner/builds/$CI_RUNNER_SHORT_TOKEN/0/plugin-addons/faq-tab-for-woocommerce # Adjusted
   PLUGIN_DIR: baf/wp-content/plugins/faq-tab-for-woocommerce/ # Adjusted
-  SDEPLOY_DIR: /home/$SHOST_ID/public_html/bwl_staging/wpplugins/$PLUGIN_DIR # Adjusted
+  SDEPLOY_DIR: /home/$SHOST_ID/domains/bluewindlab.com/public_html/bwl_staging/wpplugins/$PLUGIN_DIR # Adjusted
   PDEPLOY_DIR: /home/$PHOST_ID/public_html/public_html/projects/wpplugin/$PLUGIN_DIR # Adjusted
 
 stages:
@@ -48,7 +48,7 @@ staging:
   tags: [ci, devops]
   script:
     - echo "🚀 Deploying to STAGING."
-    - rsync -avz --delete --exclude-from='.rsync-exclude' -e "ssh -p ${SSH_PORT:-65002}" $BUILD_DIR/ $SSH_SUSERNAME@$SSH_SHOST:$SDEPLOY_DIR
+    - rsync -avz --exclude-from='.rsync-exclude' -e "ssh -p ${SSH_PORT:-65002}" $BUILD_DIR/ $SSH_SUSERNAME@$SSH_SHOST:$SDEPLOY_DIR
 
 production:
   stage: production
@@ -58,7 +58,7 @@ production:
   tags: [ci, devops]
   script:
     - echo "🚀 Deploying to PRODUCTION."
-    - rsync -avz --delete --exclude-from='.rsync-exclude' -e "ssh -p ${SSH_PORT:-65002}" $BUILD_DIR/ $SSH_PUSERNAME@$SSH_PHOST:$PDEPLOY_DIR
+    - rsync -avz --exclude-from='.rsync-exclude' -e "ssh -p ${SSH_PORT:-65002}" $BUILD_DIR/ $SSH_PUSERNAME@$SSH_PHOST:$PDEPLOY_DIR
 
 cleanup:
   stage: cleanup
