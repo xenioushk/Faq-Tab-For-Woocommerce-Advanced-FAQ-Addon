@@ -48,10 +48,19 @@ class AdminEnqueue {
 			FTFWCWP_PLUGIN_VERSION
 		);
 
+		if ( function_exists( 'WC' ) && WC() ) {
+			wp_enqueue_style(
+				'baf-faqtfw-selectwoo',
+				WC()->plugin_url() . '/assets/css/select2.css',
+				[],
+				WC()->version
+			);
+		}
+
 				wp_enqueue_script(
 					$this->admin_script_slug,
 					FTFWCWP_PLUGIN_SCRIPTS_ASSETS_DIR . 'admin.js',
-					[ 'jquery', 'jquery-ui-core', 'jquery-ui-sortable' ],
+					[ 'jquery', 'jquery-ui-core', 'jquery-ui-sortable', 'selectWoo' ],
 					FTFWCWP_PLUGIN_VERSION, true
 				);
 

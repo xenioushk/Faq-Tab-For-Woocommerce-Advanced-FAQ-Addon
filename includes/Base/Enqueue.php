@@ -105,8 +105,14 @@ class Enqueue {
 		}
 
 		$product_id = get_queried_object_id();
-		$faq_ids    = get_post_meta( $product_id, 'faqftw_faq_post_ids' );
+		$faq_ids    = get_post_meta( $product_id, 'faqftw_faq_post_ids', false );
 		$tab_hidden = (int) get_post_meta( $product_id, 'baf_woo_tab_hide_status', true );
+
+		if ( 1 === count( $faq_ids ) && is_array( $faq_ids[0] ) ) {
+			$faq_ids = $faq_ids[0];
+		}
+
+		$faq_ids = array_filter( array_map( 'absint', $faq_ids ) );
 
 		return ! empty( $faq_ids ) && 1 !== $tab_hidden;
 	}

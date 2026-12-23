@@ -128,7 +128,7 @@ class BafCmbFramework {
 						}
 						?>
 
-    <select id="<?php echo $custom_field['id'] . '_' . $i; ?>"
+    <select class="baf-faq-searchable" id="<?php echo $custom_field['id'] . '_' . $i; ?>"
         name="<?php echo $custom_field['name'] . '[' . $i . ']'; ?>">
 
         <option value="" selected="selected"><?php esc_html_e( '- Select -', 'baf-faqtfw' ); ?></option>
@@ -142,7 +142,8 @@ class BafCmbFramework {
     </select>
 
     <a class="delete_row"
-        title="<?php esc_html_e( 'Delete', 'baf-faqtfw' ); ?>"><?php esc_html_e( 'Delete', 'baf-faqtfw' ); ?></a>
+        title="<?php esc_attr_e( 'Delete', 'baf-faqtfw' ); ?>"
+        aria-label="<?php esc_attr_e( 'Delete', 'baf-faqtfw' ); ?>">&times;</a>
     </li>
 
 						<?php
@@ -154,6 +155,8 @@ class BafCmbFramework {
 
 <input id="add_new_row" type="button" class="button" value="<?php echo $custom_field['btn_text']; ?>"
     data-delete_text="<?php esc_html_e( 'Delete', 'baf-faqtfw' ); ?>"
+    data-confirm-delete="<?php esc_attr_e( 'Are you sure you want to remove this FAQ item?', 'baf-faqtfw' ); ?>"
+    data-duplicate-message="<?php esc_attr_e( 'This FAQ is already selected.', 'baf-faqtfw' ); ?>"
     data-upload_text="<?php esc_html_e( 'Upload', 'baf-faqtfw' ); ?>"
     data-field_type="<?php echo $custom_field['type']; ?>" data-field_name="<?php echo $custom_field['name']; ?>"
     data-label_text="<?php echo $custom_field['label_text']; ?>">
@@ -203,7 +206,13 @@ class BafCmbFramework {
                     delete_post_meta( $id, 'faqftw_faq_post_ids' );
                 }
 
-                update_post_meta( $id, 'faqftw_faq_post_ids', $_POST['faqftw_faq_post_ids'] );
+                $faq_post_ids = wp_unslash( $_POST['faqftw_faq_post_ids'] );
+
+                if ( is_array( $faq_post_ids ) ) {
+                    $faq_post_ids = array_map( 'absint', $faq_post_ids );
+                    $faq_post_ids = array_values( array_unique( array_filter( $faq_post_ids ) ) );
+                    update_post_meta( $id, 'faqftw_faq_post_ids', $faq_post_ids );
+                }
             } elseif ( isset( $_POST['action'] ) && $_POST['action'] != 'inline-save' ) {
 
                 delete_post_meta( $id, 'faqftw_faq_post_ids' );
