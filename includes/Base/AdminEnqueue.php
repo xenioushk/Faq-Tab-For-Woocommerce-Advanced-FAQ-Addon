@@ -33,8 +33,13 @@ class AdminEnqueue {
 	}
 	/**
      * Load the plugin styles and scripts.
+     *
+     * @param string $hook_suffix Current admin page hook suffix.
      */
-	public function get_the_scripts() {
+	public function get_the_scripts( $hook_suffix = '' ) {
+		if ( ! $this->is_faqtfw_admin_screen( $hook_suffix ) ) {
+			return;
+		}
 
 		wp_enqueue_style(
 			$this->admin_script_slug,
@@ -51,6 +56,22 @@ class AdminEnqueue {
 				);
 
 				$this->get_the_localization_texts();
+	}
+
+	/**
+	 * Check whether the current admin screen uses the addon's features.
+	 *
+	 * @param string $hook_suffix Current admin page hook suffix.
+	 * @return bool
+	 */
+	private function is_faqtfw_admin_screen( $hook_suffix ) {
+		if ( false !== strpos( $hook_suffix, 'faqftw-settings' ) ) {
+			return true;
+		}
+
+		$screen = get_current_screen();
+
+		return $screen && 'product' === $screen->post_type;
 	}
 
 	/**

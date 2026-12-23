@@ -40,6 +40,9 @@ class Enqueue {
 	 * Load the plugin styles.
 	 */
 	public function get_the_styles() {
+		if ( ! $this->is_faq_product_page() ) {
+			return;
+		}
 
 		wp_enqueue_style(
             $this->frontend_script_slug,
@@ -53,6 +56,9 @@ class Enqueue {
 	 * Load the plugin scripts.
 	 */
 	public function get_the_scripts() {
+		if ( ! $this->is_faq_product_page() ) {
+			return;
+		}
 
 		// Register JS
 		wp_enqueue_script(
@@ -86,5 +92,22 @@ class Enqueue {
 				'faqftw_faq_counter' => $show_faq_counter,
 			]
 		);
+	}
+
+	/**
+	 * Check whether the current product has a visible FAQ tab.
+	 *
+	 * @return bool
+	 */
+	private function is_faq_product_page() {
+		if ( ! is_singular( 'product' ) ) {
+			return false;
+		}
+
+		$product_id = get_queried_object_id();
+		$faq_ids    = get_post_meta( $product_id, 'faqftw_faq_post_ids' );
+		$tab_hidden = (int) get_post_meta( $product_id, 'baf_woo_tab_hide_status', true );
+
+		return ! empty( $faq_ids ) && 1 !== $tab_hidden;
 	}
 }
