@@ -10,19 +10,18 @@ stages:
   - production
   - cleanup
 
-before_script:
-  - echo "👨🏻‍💻 Getting ready!!"
-  - curl -sS https://getcomposer.org/installer | php -- --install-dir=$HOME/bin --filename=composer
-  - export PATH="$HOME/bin:$PATH"
-  - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
-  - export NVM_DIR="$HOME/.nvm"
-  - source "$NVM_DIR/nvm.sh"
-
 build:
   stage: build
   image: node:18
   tags: [ci, devops]
   only: [staging, production]
+  before_script:
+    - echo "👨🏻‍💻 Getting ready!!"
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=$HOME/bin --filename=composer
+    - export PATH="$HOME/bin:$PATH"
+    - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+    - export NVM_DIR="$HOME/.nvm"
+    - source "$NVM_DIR/nvm.sh"
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
@@ -32,7 +31,7 @@ build:
     - echo "⚙️ Building the app."
     - composer install --prefer-dist --no-dev --no-progress --no-interaction
     - nvm use
-    - npm install
+    - UV_USE_IO_URING=0 npm install
     - npm run build
     - npm run make-pot
   artifacts:

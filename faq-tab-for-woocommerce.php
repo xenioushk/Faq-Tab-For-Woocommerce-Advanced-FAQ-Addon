@@ -4,9 +4,9 @@
  * Plugin URI: https://bluewindlab.net/portfolio/faq-tab-for-woocommerce-advanced-faq-addon/
  * Description:     Integrate existing FAQ posts in to WooCommerce product FAQ item with in a minute.
  * Author: BlueWindLab
- * Version: 2.1.3
+ * Version: 2.1.4
  * Author URI: https://bluewindlab.net
- * WP Requires at least: 6.0+
+ * WP Requires at least: 7.0+
  * Text Domain: baf-faqtfw
  * Domain Path: /lang/
  *

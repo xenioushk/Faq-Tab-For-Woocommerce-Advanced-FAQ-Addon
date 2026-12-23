@@ -5,3 +5,5 @@ phpcs.xml
 tests/
 node_modules/
 .rsync-exclude
+AGENTS.md
+notes/
