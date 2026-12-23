@@ -49,6 +49,10 @@ class DisplayFieldsCb {
 					'title'    => esc_html__( 'Show Voting Box?', 'baf-faqtfw' ),
 					'callback' => [ $render_cb, 'get_show_voting_box' ],
 				],
+				'faqftw_accordion_theme' => [
+					'title'    => esc_html__( 'Accordion Theme:', 'baf-faqtfw' ),
+					'callback' => [ $render_cb, 'get_accordion_theme' ],
+				],
 				'faqftw_enable_pagination' => [
 					'title'    => esc_html__( 'Enable FAQ Pagination?', 'baf-faqtfw' ),
 					'callback' => [ $render_cb, 'get_enable_pagination' ],

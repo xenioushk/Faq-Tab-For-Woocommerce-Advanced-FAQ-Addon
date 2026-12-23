@@ -1,6 +1,8 @@
 <?php
 namespace FTFWCWP\Callbacks\Shortcodes;
 
+use FTFWCWP\Helpers\PluginConstants;
+
 /**
  * Class for Woo FAQ Tab shortcode callback.
  *
@@ -33,11 +35,16 @@ class WooFaqTabCb {
 			'voting'           => 1,
 		], $atts);
 
+		$allowed_themes = [ 'default', 'light', 'red', 'blue', 'green', 'pink', 'orange', 'custom' ];
+		$theme_id       = PluginConstants::$addon_options['faqftw_accordion_theme'] ?? 'default';
+		$theme_id       = in_array( $theme_id, $allowed_themes, true ) ? $theme_id : 'default';
+
 		extract( $atts ); //phpcs:ignore
 
 		return do_shortcode(
 			sprintf(
-                '[bwla_faq post_ids="%s" orderby="%s" order="%s" sbox="%s" paginate="%s" pag_limit="%s" meta_info="%s" voting="%s" /]',
+				'[bwla_faq post_ids="%s" orderby="%s" order="%s" ' .
+				'sbox="%s" paginate="%s" pag_limit="%s" meta_info="%s" voting="%s" theme_id="%s" /]',
                 $post_ids,
                 $orderby,
                 $order,
@@ -45,7 +52,8 @@ class WooFaqTabCb {
                 $paginate,
                 $pag_limit,
                 $meta_info,
-                $voting
+				$voting,
+				$theme_id
 			)
 		);
 	}

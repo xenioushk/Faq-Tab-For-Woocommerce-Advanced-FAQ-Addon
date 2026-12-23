@@ -114,6 +114,40 @@ class DisplayFieldsRenderCb {
 	}
 
 	/**
+	 * Accordion theme field.
+	 */
+	public function get_accordion_theme() {
+
+		$field_id   = 'faqftw_accordion_theme';
+		$field_name = $this->options_id . "[{$field_id}]";
+		$options    = [
+			'default' => esc_html__( 'Default', 'baf-faqtfw' ),
+			'light'   => esc_html__( 'Light', 'baf-faqtfw' ),
+			'red'     => esc_html__( 'Red', 'baf-faqtfw' ),
+			'blue'    => esc_html__( 'Blue', 'baf-faqtfw' ),
+			'green'   => esc_html__( 'Green', 'baf-faqtfw' ),
+			'pink'    => esc_html__( 'Pink', 'baf-faqtfw' ),
+			'orange'  => esc_html__( 'Orange', 'baf-faqtfw' ),
+			'custom'  => esc_html__( 'Custom Theme', 'baf-faqtfw' ),
+		];
+		$value      = $this->options[ $field_id ] ?? 'default';
+
+		if ( ! array_key_exists( $value, $options ) ) {
+			$value = 'default';
+		}
+
+		echo $this->get_select_field( $field_name, $field_id, $options, $value ); // phpcs:ignore
+
+		$settings_url = admin_url( 'edit.php?post_type=' . BAF_POST_TYPE . '&page=bwl-advanced-faq-settings' );
+		printf(
+			'<p class="description">%1$s <a href="%2$s">%3$s</a>.</p>',
+			esc_html__( 'Custom Theme colors are configured in the', 'baf-faqtfw' ),
+			esc_url( $settings_url ),
+			esc_html__( 'FAQ Manager Settings', 'baf-faqtfw' )
+		);
+	}
+
+	/**
 	 * Tab meta box field.
 	 */
 	public function get_show_meta_box() {
