@@ -1,3 +1,5 @@
+import { isFaqSelectedElsewhere } from "./faq-select-utils"
+
 ;(function ($) {
   $(function () {
     var hasUnsavedChanges = false
@@ -138,13 +140,15 @@
 
     $(".bwl_cmb_repeat_field_container").on("select2:selecting", ".baf-faq-searchable", function (event) {
       var selectedFaqId = String(event.params.args.data.id || "")
-      var duplicateSelection = $(".bwl_cmb_repeat_field_container .baf-faq-searchable")
+      var selectedFaqIds = $(".bwl_cmb_repeat_field_container .baf-faq-searchable")
         .not(this)
         .filter(function () {
           return String($(this).val() || "") === selectedFaqId
-        }).length
+        })
 
-      if (selectedFaqId && duplicateSelection) {
+      if (selectedFaqId && isFaqSelectedElsewhere(selectedFaqIds.map(function () {
+        return String($(this).val() || "")
+      }).get(), selectedFaqId)) {
         event.preventDefault()
         window.alert(getDuplicateMessage())
       }

@@ -16,37 +16,26 @@ class BulkEditSaveCb {
 	 * @return mixed
 	 */
 	public function save_data() {
+		check_ajax_referer( 'ftfwc_bulk_edit', 'nonce' );
 
-		// we need the post IDs
-		$post_ids = ( isset( $_POST['post_ids'] ) && ! empty( $_POST['post_ids'] ) ) ? $_POST['post_ids'] : null;
+		$post_ids   = isset( $_POST['post_ids'] ) && is_array( $_POST['post_ids'] )
+			? array_filter( array_map( 'absint', wp_unslash( $_POST['post_ids'] ) ) )
+			: [];
+		$visibility = isset( $_POST['baf_woo_tab_hide_status'] )
+			? sanitize_text_field( wp_unslash( $_POST['baf_woo_tab_hide_status'] ) )
+			: '';
 
-		// if we have post IDs
-		if ( ! empty( $post_ids ) && is_array( $post_ids ) ) {
+		if ( '' === $visibility || ! in_array( $visibility, [ '1', '2' ], true ) ) {
+			return;
+		}
 
-				// Get the custom fields
-
-				$custom_fields = [ 'baf_woo_tab_hide_status' ];
-
-			foreach ( $custom_fields as $field ) {
-
-					// if it has a value, doesn't update if empty on bulk
-				if ( isset( $_POST[ $field ] ) && trim( $_POST[ $field ] ) != '' ) {
-
-						// update for each post ID
-					foreach ( $post_ids as $post_id ) {
-
-						if ( $_POST[ $field ] == 2 ) {
-
-								update_post_meta( $post_id, $field, '' );
-						} elseif ( $_POST[ $field ] == 1 ) {
-
-								update_post_meta( $post_id, $field, 1 );
-						} else {
-								// do nothing
-						}
-					}
-				}
+		foreach ( $post_ids as $post_id ) {
+			if ( ! current_user_can( 'edit_post', $post_id ) ) {
+				continue;
 			}
+
+			$value = '1' === $visibility ? 1 : '';
+			update_post_meta( $post_id, 'baf_woo_tab_hide_status', $value );
 		}
 	}
 }

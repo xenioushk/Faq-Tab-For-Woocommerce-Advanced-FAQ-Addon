@@ -25,9 +25,16 @@ class QuickEditSaveCb {
 				return $post_id;
 		}
 
-		// verify quick edit nonce
-		if ( isset( $_POST['_inline_edit'] ) && ! wp_verify_nonce( $_POST['_inline_edit'], 'inlineeditnonce' ) ) {
+		$nonce = isset( $_POST['_inline_edit'] )
+			? sanitize_text_field( wp_unslash( $_POST['_inline_edit'] ) )
+			: '';
+
+		if ( '' === $nonce || ! wp_verify_nonce( $nonce, 'inlineeditnonce' ) ) {
 				return $post_id;
+		}
+
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return $post_id;
 		}
 
 		// don't save for autosave
@@ -36,7 +43,7 @@ class QuickEditSaveCb {
 		}
 
 		// dont save for revisions
-		if ( isset( $post->post_type ) && $post->post_type == 'revision' ) {
+		if ( isset( $post->post_type ) && 'revision' === $post->post_type ) {
 				return $post_id;
 		}
 
@@ -52,9 +59,9 @@ class QuickEditSaveCb {
 
 				foreach ( $custom_fields as $field ) {
 
-					if ( array_key_exists( $field, $_POST ) ) {
-
-						update_post_meta( $post_id, $field, $_POST[ $field ] );
+					if ( isset( $_POST[ $field ] ) ) {
+						$value = sanitize_text_field( wp_unslash( $_POST[ $field ] ) );
+						update_post_meta( $post_id, $field, $value );
 					}
 				}
 

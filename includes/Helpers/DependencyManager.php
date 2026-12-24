@@ -54,10 +54,19 @@ class DependencyManager {
 	 * Set the plugin dependency URLs.
 	 */
 	private static function set_urls() {
-		self::$baf_url         = "<strong><a href='https://1.envato.market/baf-wp' target='_blank'>BWL Advanced FAQ Manager</a></strong>";
-		self::$baf_license_url = "<strong><a href='" . admin_url( 'edit.php?post_type=bwl_advanced_faq&page=baf-license' ) . "'>BWL Advanced FAQ Manager license</a></strong>";
-		self::$addon_title     = '<strong>FAQ Tab For WooCommerce For BWL Advanced FAQ Manager</strong>';
-		self::$woocommerce_url = "<strong><a href='https://downloads.wordpress.org/plugin/woocommerce.zip' target='_blank'>WooCommerce</a></strong>";
+		self::$baf_url  = '<strong><a href="https://1.envato.market/baf-wp" target="_blank">';
+		self::$baf_url .= 'BWL Advanced FAQ Manager</a></strong>';
+
+		$license_url            = admin_url( 'edit.php?post_type=bwl_advanced_faq&page=baf-license' );
+		self::$baf_license_url  = '<strong><a href="' . esc_url( $license_url ) . '">';
+		self::$baf_license_url .= 'BWL Advanced FAQ Manager license</a></strong>';
+
+		self::$addon_title  = '<strong>';
+		self::$addon_title .= 'FAQ Tab For WooCommerce For BWL Advanced FAQ Manager</strong>';
+
+		self::$woocommerce_url  = '<strong><a href="';
+		self::$woocommerce_url .= 'https://downloads.wordpress.org/plugin/woocommerce.zip"';
+		self::$woocommerce_url .= ' target="_blank">WooCommerce</a></strong>';
 	}
 
 	/**

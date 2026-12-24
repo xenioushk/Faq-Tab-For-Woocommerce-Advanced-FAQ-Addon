@@ -64,7 +64,7 @@ class Init {
 	/**
 	 * Instantiate all the registered service classes.
      *
-     * @param   class $service The class to instantiate.
+     * @param   class-string $service The class to instantiate.
      * @author   Md Mahbub Alam Khan
      * @return  object
      * @since   1.1.0

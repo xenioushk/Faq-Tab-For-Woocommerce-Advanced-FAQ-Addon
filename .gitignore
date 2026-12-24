@@ -1,8 +1,14 @@
 node_modules
 vendor
-tests
 assets
 *.map
 *.hot-update.js
 *.hot-update.json
 .DS_Store
+.env.testing
+.phpunit.cache/
+.phpunit.result.cache
+.phpstan-cache/
+.ci-wordpress/
+test-results/
+playwright-report/

@@ -17,6 +17,8 @@
     <exclude-pattern>*/node_modules/*</exclude-pattern>
     <exclude-pattern>*/src/*</exclude-pattern>
     <exclude-pattern>*/build/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+    <exclude-pattern>*/.phpstan-cache/*</exclude-pattern>
 
     <!--
         Don't check Plugins, we might not have option (or resources) to fix them.
@@ -56,6 +58,7 @@
         <properties>
             <property name="complexity" value="15"/>
         </properties>
+        <type>warning</type>
     </rule>
     <rule ref="Generic.Metrics.NestingLevel"/>
 

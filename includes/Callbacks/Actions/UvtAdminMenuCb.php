@@ -42,7 +42,9 @@ class UvtAdminMenuCb extends ViewApi {
 
 		$data = [
 			'user_id'    => $user_id,
-			'post_types' => \bpvm_get_widget_custom_post_types(),
+			'post_types' => function_exists( 'bpvm_get_widget_custom_post_types' )
+				? \bpvm_get_widget_custom_post_types()
+				: [ 'product' ],
 		];
 
 		$this->render( UVTADDON_VIEWS_DIR . 'Admin/ReportPage.php', $data );

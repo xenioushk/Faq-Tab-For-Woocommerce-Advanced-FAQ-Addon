@@ -11,7 +11,7 @@ trait PluginInstallationTraits {
 		$baseUrl = get_home_url();
 		if ( preg_match( '/(localhost|\.local)/', $baseUrl ) ) {
 			return 'http://bwlapi.local/';
-		}  elseif ( strpos( $baseUrl, 'staging.bluewindlab.com' ) != false ) {
+		} elseif ( strpos( $baseUrl, 'staging.bluewindlab.com' ) !== false ) {
 				return 'https://staging.bluewindlab.com/bwl_api/';
 		} else {
 				return 'https://api.bluewindlab.net/';

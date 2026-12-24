@@ -3,7 +3,16 @@
 .gitlab-ci.yml
 phpcs.xml
 tests/
+phpstan-stubs/
 node_modules/
+*.env
+.env.testing
+.env.testing.example
+compose.integration.yaml
+phpunit.xml.dist
+phpunit.integration.xml.dist
+phpstan.neon
+phpstan-baseline.neon
 .rsync-exclude
 AGENTS.md
 notes/

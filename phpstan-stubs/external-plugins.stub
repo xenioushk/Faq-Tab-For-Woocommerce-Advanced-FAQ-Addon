@@ -1,0 +1,49 @@
+<?php
+
+namespace Xenioushk\BwlPluginApi\Api\Shortcodes {
+	class ShortcodesApi {
+		public function add_shortcodes( array $shortcodes ): self {}
+		public function register(): void {}
+	}
+}
+
+namespace Xenioushk\BwlPluginApi\Api\Actions {
+	class ActionsApi {
+		public function add_actions( array $actions ): self {}
+		public function register(): void {}
+	}
+}
+
+namespace Xenioushk\BwlPluginApi\Api\AjaxHandlers {
+	class AjaxHandlersApi {
+		public function add_ajax_handlers( array $handlers ): self {}
+		public function register(): void {}
+	}
+}
+
+namespace Xenioushk\BwlPluginApi\Api\Filters {
+	class FiltersApi {
+		public function add_filters( array $filters ): self {}
+		public function register(): void {}
+	}
+}
+
+namespace Xenioushk\BwlPluginApi\Api\View {
+	class ViewApi {
+		public function render( string $template, array $data = [] ): void {}
+	}
+}
+
+namespace Xenioushk\BwlPluginApi\Api\PluginUpdate {
+	class WpAutoUpdater {
+		public function __construct( string $version, string $url, string $slug ) {}
+	}
+}
+
+namespace BwlFaqManager\Traits {
+	trait OptionsFieldsTraits {
+		public function get_boolean_dropdown_options(): array {}
+		public function get_select_field( string $name, string $id, array $options, $value, string $hint = '' ): string {}
+		public function get_text_field( string $name, string $id, $value, string $class = '', string $size = '', string $hint = '' ): string {}
+	}
+}

@@ -12,11 +12,13 @@
 
     <h2><?php echo esc_html( $page_title ); ?></h2>
 
+    <?php // phpcs:disable WordPress.Security.NonceVerification -- WordPress redirect status flag. ?>
     <?php if ( isset( $_GET['settings-updated'] ) ) { ?>
     <div id="message" class="updated">
     <p><strong>✅ <?php esc_html_e( 'Settings saved.', 'baf-faqtfw' ); ?></strong></p>
     </div>
     <?php } ?>
+    <?php // phpcs:enable WordPress.Security.NonceVerification ?>
 
     <form action="options.php" method="post">
 

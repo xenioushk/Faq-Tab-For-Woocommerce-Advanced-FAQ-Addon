@@ -5,10 +5,75 @@ variables:
   PDEPLOY_DIR: /home/$PHOST_ID/public_html/public_html/projects/wpplugin/$PLUGIN_DIR # Adjusted
 
 stages:
+  - test
   - build
   - staging
   - production
   - cleanup
+
+.php-test-base:
+  tags: [ci, devops]
+  before_script:
+    - php -v
+    - php -r 'if (PHP_VERSION_ID < 80500 || PHP_VERSION_ID >= 80600) { fwrite(STDERR, "CI requires PHP 8.5.x.\n"); exit(1); }'
+    - mkdir -p "$HOME/bin"
+    - curl -fsSL https://getcomposer.org/installer -o "$HOME/composer-setup.php"
+    - php "$HOME/composer-setup.php" --install-dir="$HOME/bin" --filename=composer
+    - export PATH="$HOME/bin:$PATH"
+    - composer install --prefer-dist --no-progress --no-interaction
+
+php-quality:
+  extends: .php-test-base
+  stage: test
+  only: [staging, production]
+  script:
+    - vendor/bin/phpcs -d memory_limit=512M --standard=phpcs.xml --runtime-set ignore_warnings_on_exit 1
+    - vendor/bin/phpstan analyse --no-progress --debug --memory-limit=1G
+
+php-unit:
+  extends: .php-test-base
+  stage: test
+  only: [staging, production]
+  script:
+    - composer test:unit
+
+php-integration:
+  extends: .php-test-base
+  stage: test
+  only: [staging, production]
+  variables:
+    FTFWC_TEST_DB_NAME: ftfwc_wordpress_tests
+    FTFWC_TEST_DB_USER: ftfwc_test_user
+    FTFWC_TEST_DB_PASSWORD: "ftfwc_${CI_PIPELINE_ID}_test"
+    FTFWC_TEST_DB_ROOT_PASSWORD: "ftfwc_${CI_PIPELINE_ID}_root"
+    FTFWC_TEST_DB_HOST: 127.0.0.1
+  script:
+    - export FTFWC_TEST_DB_PORT="$((30000 + CI_PIPELINE_ID % 20000))"
+    - export COMPOSE_PROJECT_NAME="ftfwc-ci-${CI_PIPELINE_ID}"
+    - export FTFWC_WP_CORE_DIR="$CI_PROJECT_DIR/.ci-wordpress"
+    - mkdir -p "$FTFWC_WP_CORE_DIR"
+    - curl -fsSL "https://wordpress.org/wordpress-7.0.tar.gz" | tar -xz --strip-components=1 -C "$FTFWC_WP_CORE_DIR"
+    - docker compose -f compose.integration.yaml up -d --wait wordpress-test-db
+    - composer test:integration
+  after_script:
+    - export FTFWC_TEST_DB_PORT="$((30000 + CI_PIPELINE_ID % 20000))"
+    - export COMPOSE_PROJECT_NAME="ftfwc-ci-${CI_PIPELINE_ID}"
+    - docker compose -f compose.integration.yaml down --volumes --remove-orphans || true
+    - rm -rf "$CI_PROJECT_DIR/.ci-wordpress"
+
+javascript-unit:
+  stage: test
+  tags: [ci, devops]
+  only: [staging, production]
+  cache:
+    key: "${CI_COMMIT_REF_SLUG}-npm"
+    paths: [node_modules/]
+  script:
+    - export NVM_DIR="$HOME/.nvm"
+    - . "$NVM_DIR/nvm.sh"
+    - nvm use 18
+    - npm ci
+    - npm run test:unit:ci
 
 build:
   stage: build
@@ -31,7 +96,7 @@ build:
     - echo "⚙️ Building the app."
     - composer install --prefer-dist --no-dev --no-progress --no-interaction
     - nvm use
-    - UV_USE_IO_URING=0 npm install
+    - UV_USE_IO_URING=0 npm ci
     - npm run build
     - npm run make-pot
   artifacts:

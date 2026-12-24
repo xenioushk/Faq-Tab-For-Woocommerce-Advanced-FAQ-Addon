@@ -27,6 +27,33 @@ You need at least WordPress version 6.0+ installed for this plugin to work prope
 
 - [Change log](https://xenioushk.github.io/docs-plugins-addon/baf-addon/ftfwc/index.html#changelog)
 
+## Testing
+
+Install the development dependencies with `composer install` and `npm ci`. Run the PHP checks with:
+
+```bash
+composer test:unit
+composer lint:php
+composer analyse
+```
+
+Run JavaScript unit tests with `npm run test:unit:ci`.
+
+WordPress integration tests use a dedicated MySQL database in Docker and a WordPress core checkout. Copy
+`.env.testing.example` to `.env.testing`, set `FTFWC_WP_CORE_DIR` to the absolute path of the core checkout, and run:
+
+```bash
+docker compose --env-file .env.testing -f compose.integration.yaml up -d --wait wordpress-test-db
+composer test:integration
+docker compose --env-file .env.testing -f compose.integration.yaml down --volumes --remove-orphans
+```
+
+The test configuration only accepts the dedicated `ftfwc_wordpress_tests` database. `.env.testing` is ignored by Git.
+
+GitLab CI runs PHP quality, PHP unit, WordPress integration, and JavaScript unit jobs in the test stage before build
+and deployment. These checks are blocking. PHPCS warnings remain visible, while PHPCS errors and PHPStan findings fail
+the quality check. CI integration tests use WordPress 7.0 and an isolated database per pipeline.
+
 ## Acknowledgement
 
 - [bluewindlab.net](https://bluewindlab.net)

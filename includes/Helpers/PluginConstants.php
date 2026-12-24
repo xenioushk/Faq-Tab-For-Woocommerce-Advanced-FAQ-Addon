@@ -119,7 +119,8 @@ class PluginConstants {
 		$updater_url = "https://projects.bluewindlab.net/wpplugin/zipped/plugins/{$slug}";
 
 		define( 'FTFWCWP_PLUGIN_UPDATER_URL', $updater_url ); // phpcs:ignore
-		define( 'FTFWCWP_PLUGIN_UPDATER_SLUG', FTFWCWP_PLUGIN_FOLDER . '/' . FTFWCWP_PLUGIN_ROOT_FILE ); // phpcs:ignore
+		$updater_slug = FTFWCWP_PLUGIN_FOLDER . '/' . FTFWCWP_PLUGIN_ROOT_FILE;
+		define( 'FTFWCWP_PLUGIN_UPDATER_SLUG', $updater_slug );
 		define( 'FTFWCWP_PLUGIN_PATH', FTFWCWP_PLUGIN_DIR );
 	}
 
@@ -128,9 +129,12 @@ class PluginConstants {
 	 */
 	private static function set_product_info_constants() {
 		define( 'FTFWCWP_PRODUCT_ID', '12509686' ); // Plugin codecanyon/themeforest Id.
-		define( 'FTFWCWP_PRODUCT_INSTALLATION_TAG', 'baf_ftfwc_installation_' . str_replace( '.', '_', FTFWCWP_PLUGIN_VERSION ) );
+		$installation_tag  = 'baf_ftfwc_installation_';
+		$installation_tag .= str_replace( '.', '_', FTFWCWP_PLUGIN_VERSION );
+		define( 'FTFWCWP_PRODUCT_INSTALLATION_TAG', $installation_tag );
 
-		define( 'FTFWCWP_PRODUCT_OPTIONS_PANEL', admin_url( 'edit.php?post_type=bwl_advanced_faq&page=faqftw-settings' ) );
+		$options_panel_url = 'edit.php?post_type=bwl_advanced_faq&page=faqftw-settings';
+		define( 'FTFWCWP_PRODUCT_OPTIONS_PANEL', admin_url( $options_panel_url ) );
 		define( 'FTFWCWP_PRODUCT_DOC', 'https://xenioushk.github.io/docs-plugins-addon/baf-addon/ftfwc/index.html' );
 		define( 'FTFWCWP_SUPPORT', 'https://codecanyon.net/item/bwl-advanced-faq-manager/5007135/support/contact' );
 		define( 'FTFWCWP_PRODUCT_YOUTUBE_PLAYLIST', '#' );

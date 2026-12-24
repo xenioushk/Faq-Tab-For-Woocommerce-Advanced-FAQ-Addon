@@ -28,7 +28,6 @@ class QuickEditCb {
 				switch ( $column_name ) {
 
 					case 'baf_woo_tab_hide_status':
-						$baf_woo_tab_hide_status = ( get_post_meta( $post->ID, 'baf_woo_tab_hide_status', true ) == '' ) ? '' : get_post_meta( $post->ID, 'baf_woo_tab_hide_status', true );
 						?>
 
 

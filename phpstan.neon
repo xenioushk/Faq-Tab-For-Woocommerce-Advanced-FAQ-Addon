@@ -1,0 +1,14 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+	level: 0
+	paths:
+		- faq-tab-for-woocommerce.php
+		- includes
+	scanFiles:
+		- phpstan-stubs/external-plugins.stub
+	bootstrapFiles:
+		- vendor/autoload.php
+		- tests/phpstan-bootstrap.php
+	tmpDir: .phpstan-cache
+	phpVersion: 80500

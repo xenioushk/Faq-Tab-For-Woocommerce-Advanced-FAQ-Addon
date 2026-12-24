@@ -24,6 +24,7 @@ class AboutPluginRedirect {
 
 			delete_transient( 'bptm_activation_redirect' );
 
+			// phpcs:ignore WordPress.Security.NonceVerification -- Read-only multisite activation flag.
 			if ( is_admin() && ! isset( $_GET['activate-multi'] ) ) {
 				wp_safe_redirect( admin_url( $redirect_url ) );
 				exit;

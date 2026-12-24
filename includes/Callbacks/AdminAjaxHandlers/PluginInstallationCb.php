@@ -27,14 +27,24 @@ class PluginInstallationCb {
 			wp_die();
 		}
 
-		$api_url    = $this->bwl_api_url();
-		$site_url   = get_site_url();
-		$product_id = FTFWCWP_PRODUCT_ID;
-		$ip         = $_SERVER['REMOTE_ADDR'];
-		$ver        = FTFWCWP_PLUGIN_VERSION;
-		$requestUrl = $api_url . "wp-json/bwlapi/v1/installation/count?product_id=$product_id&site=$site_url&referer=$ip&ver=$ver";
+		$api_url     = $this->bwl_api_url();
+		$site_url    = get_site_url();
+		$product_id  = FTFWCWP_PRODUCT_ID;
+		$ip          = isset( $_SERVER['REMOTE_ADDR'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) )
+			: '';
+		$ver         = FTFWCWP_PLUGIN_VERSION;
+		$request_url = add_query_arg(
+			[
+				'product_id' => $product_id,
+				'site'       => $site_url,
+				'referer'    => $ip,
+				'ver'        => $ver,
+			],
+			$api_url . 'wp-json/bwlapi/v1/installation/count'
+		);
 
-		$output = wp_remote_get( $requestUrl );
+		$output = wp_remote_get( $request_url );
 
 		if ( is_array( $output ) && ! is_wp_error( $output ) && wp_remote_retrieve_response_code( $output ) === 200 ) {
 
@@ -42,7 +52,7 @@ class PluginInstallationCb {
 
 			$output_decode = json_decode( $data, true );
 
-			if ( isset( $output_decode['status'] ) && $output_decode['status'] != 0 ) {
+			if ( isset( $output_decode['status'] ) && (int) $output_decode['status'] !== 0 ) {
 
 				update_option( FTFWCWP_PRODUCT_INSTALLATION_TAG, 1 ); // change the tag
 

@@ -61,6 +61,7 @@
         action: "manage_wp_posts_using_bulk_edit_faqtfw", // this is the name of our WP AJAX function that we'll set up next
         post_ids: $post_ids, // and these are the 2 parameters we're passing to our function
         baf_woo_tab_hide_status: $baf_woo_tab_hide_status,
+        nonce: BafFtfwcAdminData.bulk_edit_nonce,
       },
     })
   })

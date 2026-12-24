@@ -1,0 +1,17 @@
+services:
+  wordpress-test-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${FTFWC_TEST_DB_NAME:?Copy .env.testing.example to .env.testing}
+      MYSQL_USER: ${FTFWC_TEST_DB_USER:?Set FTFWC_TEST_DB_USER in .env.testing}
+      MYSQL_PASSWORD: ${FTFWC_TEST_DB_PASSWORD:?Set FTFWC_TEST_DB_PASSWORD in .env.testing}
+      MYSQL_ROOT_PASSWORD: ${FTFWC_TEST_DB_ROOT_PASSWORD:?Set FTFWC_TEST_DB_ROOT_PASSWORD in .env.testing}
+    ports:
+      - "127.0.0.1:${FTFWC_TEST_DB_PORT:-33320}:3306"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=root --password=$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 2s
+      timeout: 2s
+      retries: 30

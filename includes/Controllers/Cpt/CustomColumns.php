@@ -53,22 +53,31 @@ class CustomColumns {
 		switch ( $column ) {
 
 			case 'faqftw_faq_post_ids':
-				$get_faqftw_faq_post_ids = apply_filters( 'filter_baftfwc_content_data', get_post_meta( $post->ID, 'faqftw_faq_post_ids' ) );
-				$faqftw_faq_post_ids     = (int) count( $get_faqftw_faq_post_ids );
-				echo '<div id="faqftw_faq_post_ids-' . $post->ID . '" >&nbsp;' . $faqftw_faq_post_ids . '</div>';
+				$faq_meta                = get_post_meta( $post->ID, 'faqftw_faq_post_ids', false );
+				$get_faqftw_faq_post_ids = apply_filters(
+					'filter_baftfwc_content_data',
+					$faq_meta
+				);
+				$faqftw_faq_post_ids     = count( $get_faqftw_faq_post_ids );
+				$output                  = '<div id="faqftw_faq_post_ids-' . esc_attr( $post->ID ) . '">&nbsp;';
+				$output                 .= esc_html( $faqftw_faq_post_ids ) . '</div>';
+				echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 				break;
 
 			case 'baf_woo_tab_hide_status':
-				$baf_woo_tab_hide_status = ( get_post_meta( $post->ID, 'baf_woo_tab_hide_status', true ) == '' ) ? '' : get_post_meta( $post->ID, 'baf_woo_tab_hide_status', true );
+				$baf_woo_tab_hide_status = get_post_meta( $post->ID, 'baf_woo_tab_hide_status', true );
 
 				// FAQ Display Status In Text.
 
 				$visibilityIcon = FTFWCWP_PLUGIN_LIBS_DIR . 'images/';
 
-				$iconType = ( $baf_woo_tab_hide_status == 1 ) ? 'hidden.png' : 'visible.png';
+				$iconType = ( '1' === (string) $baf_woo_tab_hide_status ) ? 'hidden.png' : 'visible.png';
 
-				echo '<div id="baf_woo_tab_hide_status-' . $post->ID . '" data-status_code="' . $baf_woo_tab_hide_status . '" ><img src="' . $visibilityIcon . $iconType . '"></div>';
+				$output  = '<div id="baf_woo_tab_hide_status-' . esc_attr( $post->ID );
+				$output .= '" data-status_code="' . esc_attr( $baf_woo_tab_hide_status ) . '">';
+				$output .= '<img src="' . esc_url( $visibilityIcon . $iconType ) . '" alt=""></div>';
+				echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 				break;
 		}

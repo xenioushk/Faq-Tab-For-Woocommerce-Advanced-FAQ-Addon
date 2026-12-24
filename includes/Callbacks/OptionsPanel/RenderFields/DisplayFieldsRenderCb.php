@@ -58,7 +58,10 @@ class DisplayFieldsRenderCb {
 		$field_id   = 'faqftw_tab_position'; // change the id.
 		$field_name = $this->options_id . "[{$field_id}]";
 		$value      = $this->options[ $field_id ] ?? 100; // change default value.
-		$hints      = esc_html__( 'Set number like- 1,2,3. Set big number(100, 200, 300) to display FAQ tab at the last of tab contain.', 'baf-faqtfw' );
+		$hints      = esc_html__(
+			'Set number like- 1,2,3. Set big number(100, 200, 300) to display FAQ tab at the last of tab contain.',
+			'baf-faqtfw'
+		);
 
 		echo $this->get_text_field( $field_name, $field_id, ( intval($value) === 0 ) ? 100: $value, '', 'small-text', $hints ); //phpcs:ignore
 	}

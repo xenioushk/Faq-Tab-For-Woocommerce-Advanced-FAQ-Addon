@@ -45,7 +45,8 @@ class FtfwcCmb {
         $cmb_fields = [
             'meta_box_id'      => 'cmb_bkb_woo_item_settings', // Unique id of meta box.
             'meta_box_heading' => 'FAQ Item Settings', // That text will be show in meta box head section.
-            'post_type'        => 'product', // define post type. go to register_post_type method to view post_type name.
+            // Define the post type. See register_post_type() for the post type name.
+            'post_type'        => 'product',
             'context'          => 'normal',
             'priority'         => 'high',
             'fields'           => [
