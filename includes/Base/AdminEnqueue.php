@@ -95,11 +95,12 @@ class AdminEnqueue {
             $this->admin_script_slug,
             'BafFtfwcAdminData',
             [
-				'version'         => FTFWCWP_PLUGIN_VERSION,
-				'ajaxurl'         => esc_url( admin_url( 'admin-ajax.php' ) ),
-				'product_id'      => FTFWCWP_PRODUCT_ID,
-				'installation'    => get_option( FTFWCWP_PRODUCT_INSTALLATION_TAG ),
-				'bulk_edit_nonce' => wp_create_nonce( 'ftfwc_bulk_edit' ),
+				'version'            => FTFWCWP_PLUGIN_VERSION,
+				'ajaxurl'            => esc_url( admin_url( 'admin-ajax.php' ) ),
+				'product_id'         => FTFWCWP_PRODUCT_ID,
+				'installation'       => get_option( FTFWCWP_PRODUCT_INSTALLATION_TAG ),
+				'installation_nonce' => wp_create_nonce( 'baf_ftfwc_installation_counter' ),
+				'bulk_edit_nonce'    => wp_create_nonce( 'ftfwc_bulk_edit' ),
 			]
 		);
 	}

@@ -27,6 +27,8 @@ class PluginInstallationCb {
 			wp_die();
 		}
 
+		check_ajax_referer( 'baf_ftfwc_installation_counter', 'nonce' );
+
 		$api_url     = $this->bwl_api_url();
 		$site_url    = get_site_url();
 		$product_id  = FTFWCWP_PRODUCT_ID;
